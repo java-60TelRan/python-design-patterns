@@ -1,9 +1,19 @@
-import copy
-protoUser = {"role": "USER", "features": ["read"]}
-protoAdmin = {"role": "ADMIN", "features":["read", "write"]}
-user1 = copy.deepcopy(protoUser)
-user1["name"] = "Vasya"
-admin1 = copy.deepcopy(protoAdmin)
-admin1["name"] = "Olya"
-print(user1)
-print(admin1)
+class Borg:
+    _shared = {}
+    def __init__(self):
+        self.__dict__ = Borg._shared
+        
+class Config(Borg) :
+    pass
+
+c1:Config = Config()
+c2:Config = Config()  
+
+c1.environment = "PRODUCTION"
+print(c2.environment) 
+print("id of c1",id(c1))
+print("id of c2",id(c2))
+c3 = c1
+print("id of c3",id(c3))
+
+     
