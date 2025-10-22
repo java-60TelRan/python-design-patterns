@@ -1,19 +1,18 @@
-from time import time
-def timing(nRuns = 1):
-    def timing_dec(fn):
-        def wrapper(*a, **k):
-            start_time: float = time()
-            res = fn(*a, **k)
-            for i in range(nRuns - 1):
-               fn(*a, **k) 
-            runTime: float = time() - start_time
-            print(f"function {fn.__name__} took {runTime:.5f}s")
-            return res
-        return wrapper
-    return timing_dec
-@timing(10)
-def calculation(rangeLength):
-   
-    return sum(range(rangeLength))
-
-print (calculation(10000000))
+from abc import ABC, abstractmethod
+class Node(ABC):
+    @abstractmethod
+    def render(self)-> str: pass
+    
+class Text(Node):
+    def __init__(self, text:str):
+        self.text = text
+    def render(self)->str: return self.text  
+    
+class Group(Node):
+    def __init__(self, *children: Node):
+        self.children = list(children) 
+    def render(self)-> str:
+        return "".join(n.render() for n in self.children) 
+    
+doc: Node = Group(Text("Hello "), Group(Text("World"), Text("!!!"))) 
+print(doc.render())          
