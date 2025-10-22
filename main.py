@@ -1,19 +1,9 @@
-class Borg:
-    _shared = {}
-    def __init__(self):
-        self.__dict__ = Borg._shared
-        
-class Config(Borg) :
-    pass
+def multiply(*numbers) -> int:
+    res:int = 1
+    print(numbers)
+    for num in numbers:
+        res *= num
+    return res    
 
-c1:Config = Config()
-c2:Config = Config()  
+print (multiply(3,4, 5,7))
 
-c1.environment = "PRODUCTION"
-print(c2.environment) 
-print("id of c1",id(c1))
-print("id of c2",id(c2))
-c3 = c1
-print("id of c3",id(c3))
-
-     
