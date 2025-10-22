@@ -1,9 +1,5 @@
-def multiply(*numbers) -> int:
-    res:int = 1
-    print(numbers)
-    for num in numbers:
-        res *= num
-    return res    
-
-print (multiply(3,4, 5,7))
+def save_user(**user) :
+    print(user)
+    user['id']    
+save_user( name="Vasya")
 
