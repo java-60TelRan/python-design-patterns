@@ -1,5 +1,7 @@
-def save_user(**user) :
-    print(user)
-    user['id']    
-save_user( name="Vasya")
-
+def any_function(*a, **k):
+    print(a)
+    print(k)
+    
+any_function()
+any_function(op='*')
+any_function(1, 2,3, op='*')
