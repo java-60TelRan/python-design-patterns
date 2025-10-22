@@ -1,15 +1,20 @@
-from time import time
-def timing(fn):
-    def wrapper(*a, **k):
-        start_time: float = time()
-        res = fn(*a, **k)
-        runTime: float = time() - start_time
-        print(f"function {fn.__name__} took {runTime:.5f}s")
-        return res
-    return wrapper
-@timing
-def calculation(rangeLength):
-   
-    return sum(range(rangeLength))
+from abc import ABC, abstractmethod
+class LegacyLogger(ABC):
+    @abstractmethod
+    def print_message(message: str): pass
 
-print (calculation(10000000))
+class RegularPrint(LegacyLogger):
+     def print_message(self, message: str): print(message) 
+      
+class Logger(ABC):
+    @abstractmethod
+    def info(message: str): pass
+
+class AdapterLogger(Logger):
+    def __init__(self, legacyLogger: LegacyLogger):
+        self.legacyLogger = legacyLogger
+    def info(self, message: str): 
+        self.legacyLogger.print_message(message)    
+        
+logger: Logger = AdapterLogger(RegularPrint()) 
+logger.info("kuku")        
