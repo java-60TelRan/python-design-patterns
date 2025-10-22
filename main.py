@@ -1,18 +1,40 @@
+from dataclasses import dataclass
 from abc import ABC, abstractmethod
-class Node(ABC):
+'''
+Proxy pattern: interface Company with getEmployees allowing
+writing the same code for data on local comp and remote comp (class CompanyNetworkProxy)
+Bridge pattern: The same CompanyNetworkProxy with no code line update may work with different 
+Network protocols
+'''
+@dataclass(frozen=True)
+class Employee:
+    id: int
+    name: str
+    
+class Company(ABC) :
     @abstractmethod
-    def render(self)-> str: pass
+    def getEmployees(self) -> list[Employee]: pass 
     
-class Text(Node):
-    def __init__(self, text:str):
-        self.text = text
-    def render(self)->str: return self.text  
-    
-class Group(Node):
-    def __init__(self, *children: Node):
-        self.children = list(children) 
-    def render(self)-> str:
-        return "".join(n.render() for n in self.children) 
-    
-doc: Node = Group(Text("Hello "), Group(Text("World"), Text("!!!"))) 
-print(doc.render())          
+class CompanyList(Company):
+    def __init__(self, employees: list[Employee]):
+        self.employees = employees    
+    def getEmployees(self) -> list[Employee]: return self.employees  
+class NetworkProtocol(ABC) :
+    @abstractmethod
+    def send_receive(**parameters)->list[Employee]: pass   
+        
+class HttpProtocol(NetworkProtocol) :
+     def send_receive(**parameters)->list[Employee]: 
+         '''Sending request under HTTP protocol
+            receiving response as JSON
+            parsing JSON to list of Employees
+            
+         ''' 
+         return []
+     
+class CompanyNetworkProxy(Company):
+    def __init__(self, protocol: NetworkProtocol):
+        self.protocol = protocol 
+    def getEmployees(self)-> list[Employee]:
+        return self.protocol.send_receive("http://employees_server/empoyees")     
+           
