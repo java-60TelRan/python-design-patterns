@@ -1,20 +1,11 @@
-from abc import ABC, abstractmethod
-class LegacyLogger(ABC):
-    @abstractmethod
-    def print_message(message: str): pass
+a:int =100000
+b:int = 100000
+c: int = 100001
+print (a is b)
+print(f"address of a is {id(a)}; address of b is {id(b)}")
+a = a + 1
+print(f"address of a is {id(a)}; address of b is {id(b)}")
+print (a is c) #False - FlyWeight pattern is applied only for constants
+a = 100001
+print (a is c) #True as a be assigned with constant
 
-class RegularPrint(LegacyLogger):
-     def print_message(self, message: str): print(message) 
-      
-class Logger(ABC):
-    @abstractmethod
-    def info(message: str): pass
-
-class AdapterLogger(Logger):
-    def __init__(self, legacyLogger: LegacyLogger):
-        self.legacyLogger = legacyLogger
-    def info(self, message: str): 
-        self.legacyLogger.print_message(message)    
-        
-logger: Logger = AdapterLogger(RegularPrint()) 
-logger.info("kuku")        
