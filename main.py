@@ -1,8 +1,9 @@
-a: str = "123"
-b: str = "123"
-print(a is b)
-c: int = 123
-d: str = "1234"
-
-print(a is str(c))
-print ((a + "4") is d)
+a = (3, 4)
+b = (3, 4)
+print (a is b) # True
+c = [3, 4]
+d = [3, 4]
+print (c is d) #False as isn't same
+print (c == d) #True as is equal
+c.append(5)
+print (c == d) #False
