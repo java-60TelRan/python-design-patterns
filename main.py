@@ -1,23 +1,32 @@
-from dataclasses import dataclass, field
+from dataclasses import dataclass
+from typing import Callable
 
 
-@dataclass(frozen=True)
-class Employee:
+@dataclass
+class Employee: 
     id: int
-    name: str = field(hash=False)
+    name: str
+    basic_salary: int
+    payStrategy: "PayStrategy"
     
-class EmployeeRepo:
-    def __init__(self) :
-        self.repo: dict[int, Employee] = {}
-    def getEmployee(self, **empl) :
-        res: Employee = self.repo.get(empl['id']) 
-        if not res:
-            res = Employee(empl['id'], empl['name']) # in real FlyWeight here should be getting employee data from DB
-            self.repo[empl['id']] = res 
-        return res
-    
-repo = EmployeeRepo()
-empl: Employee = repo.getEmployee(id=123, name="Vasya") 
-empl1: Employee = repo.getEmployee(id=123, name="unknown")  
-print (empl is empl1) 
-   
+@dataclass   
+class EmployeePayment:
+    wage: int
+    hours: int
+    commission: float
+    sales: int  
+      
+PayStrategy = Callable[[Employee, EmployeePayment], int]
+def salaried(e: Employee, _: EmployeePayment) -> int:
+    return  e.basic_salary
+
+def hours(e: Employee, payment: EmployeePayment)-> int:
+    return e.basic_salary + payment.hours * payment.wage 
+
+def commissions(e: Employee, payment: EmployeePayment) -> int:
+    return hours(e, payment) + int(payment.commission * payment.sales)
+
+payment: EmployeePayment = EmployeePayment(100, 20, 0.01, 10000)
+employee = Employee(123, "Vasya", 10000, payStrategy=salaried)
+employee.payStrategy = commissions
+print(employee.payStrategy(employee, payment))
